@@ -1,0 +1,183 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth GPU-composited animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Expressive organic living portrait motion (breathing + gentle head turn + float) */
+@keyframes portraitLive {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0px, 0px, 0px) rotate(0deg);
+  }
+  20% {
+    transform: scale(1.085) translate3d(10px, -6px, 0px) rotate(1.5deg);
+  }
+  45% {
+    transform: scale(1.07) translate3d(3px, -11px, 0px) rotate(0.4deg);
+  }
+  70% {
+    transform: scale(1.095) translate3d(-10px, -5px, 0px) rotate(-1.5deg);
+  }
+  88% {
+    transform: scale(1.06) translate3d(-4px, -2px, 0px) rotate(-0.5deg);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes swayPendant {
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes roleSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-portrait-live {
+  animation: portraitLive 7.5s ease-in-out infinite;
+}
+
+.animate-sheen {
+  animation: sheenSweep 6.5s ease-in-out infinite;
+}
+
+.animate-orbit-slow {
+  animation: orbitSlow 22s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbitReverse 30s linear infinite;
+}
+
+.animate-sway {
+  transform-origin: top center;
+  animation: swayPendant 4.5s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-role {
+  animation: roleSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-reveal,
+  .animate-float,
+  .animate-portrait-live,
+  .animate-sheen,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-sway,
+  .animate-marquee,
+  .animate-role {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keerthi G — Full Stack Developer Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Keerthi G, Full Stack Software Engineer building scalable web applications with Java, Spring Boot, React, TypeScript, MySQL, and Machine Learning."
+    />
+    <meta property="og:title" content="Keerthi G — Full Stack Developer Portfolio" />
+    <meta
+      property="og:description"
+      content="Portfolio of Keerthi G, Full Stack Software Engineer building scalable web applications with Java, Spring Boot, React, TypeScript, MySQL, and Machine Learning."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('keerthi-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-zinc-50 text-zinc-900 dark:bg-[#070709] dark:text-zinc-100 antialiased selection:bg-[#F94D1E] selection:text-white transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/frontend/main.tsx"></script>
+  </body>
+</html>
